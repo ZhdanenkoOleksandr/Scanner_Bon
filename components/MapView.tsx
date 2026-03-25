@@ -31,7 +31,7 @@ export default function MapView() {
       const color = STATUS_COLORS[b.status];
       const cls = b.status==="CONNECTED" ? "marker-connected" : b.status==="NOT_CONNECTED" ? "marker-not-connected" : "marker-high-potential";
       el.className = `w-4 h-4 rounded-full cursor-pointer ${cls}`;
-      el.style.cssText = `background:${color};border:2px solid ${color}88`;
+      el.style.cssText = `background:${color};border:2px solid ${color}88;width:16px;height:16px;border-radius:50%;cursor:pointer;`;
       el.onclick = () => selectBusiness(b);
       markersRef.current.push(new mapboxgl.Marker(el).setLngLat([b.lng, b.lat]).addTo(map));
     });
